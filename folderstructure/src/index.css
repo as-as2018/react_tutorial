@@ -1,0 +1,32 @@
+.a-heading{
+  font-size: 24px;
+  color: red;
+  font-weight: 700;
+}
+.h-heading{
+  font-size: 24px;
+  color: blue;
+  font-weight: 700;
+}
+.btn-primary{
+  background-color: #4CAF50;
+  border: none;
+  padding:10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+}
+.btn-primary:hover{
+  background-color: #45a049;
+}
+.btn-secondary{
+  background-color: #008CBA;
+  border: none;
+  padding:10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+}
+.btn-secondary:hover{
+  background-color: #05c0ffbd;
+}
