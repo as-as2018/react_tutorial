@@ -1,32 +1,46 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter } from "react-router";
 import Home from "../pages/Home";
 import Services from "../pages/Services";
 import Aboutus from "../pages/Aboutus";
 import Contactus from "../pages/Contactus";
 import Layout from "../pages/Layout";
+import Post from "../pages/Post";
+import PostDetail from "../pages/PostDetail";
 
-export const router = createBrowserRouter([
+ const router = createBrowserRouter([
   {
     path: "/",
-    element: <Layout/>,
+    Component: Layout,
     children: [
       {
         path: "/",
         index: true,
-        element: <Home />,
+        Component: Home,
       },
       {
         path: "/services",
-        element: <Services />,
+        Component: Services,
       },
       {
         path: "/aboutus",
-        element: <Aboutus />,
+        Component: Aboutus,
       },
       {
         path: "/contactus",
-        element: <Contactus />,
+        Component: Contactus,
+      },
+      {
+        path: "/posts",
+        Component: Post,
+      },
+      {
+        path: "/post/:postId",
+        Component: PostDetail,
       },
     ],
   },
 ]);
+
+// console.log("Router configuration loaded", router);
+
+export default router;
