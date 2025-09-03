@@ -4,6 +4,8 @@ import { ButtonStateFull } from "./components/ButtonStateFull";
 import { ControlledComp } from "./components/ControlledComp";
 import { UnControlled } from "./components/UnControlled";
 import { ClassBasedComponent } from "./components/classBasedComponent";
+import UseEffectEx from "./components/Hooks/UseEffectEx";
+import UseMemoEx from "./components/Hooks/UseMemoEx";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -20,7 +22,7 @@ function App() {
   return (
     <>
       <div className="p-6 m-auto">
-        <h1>Stateless</h1>
+        {/* <h1>Stateless</h1>
         <Button
           text="Click Me"
           click={() => setCount(count + 1)}
@@ -46,7 +48,11 @@ function App() {
         <h1>Uncontrolled Component</h1>
         <UnControlled />
         <h1>Class Component</h1>
-        <ClassBasedComponent />
+        <ClassBasedComponent /> */}
+
+        <UseEffectEx />
+        <h1>UseMemo</h1>
+        <UseMemoEx />
       </div>
     </>
   );
