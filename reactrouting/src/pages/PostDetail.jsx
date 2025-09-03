@@ -3,12 +3,14 @@ import { useParams, useSearchParams } from "react-router-dom";
 export default function PostDetail() {
   const { postId } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
+  console.log("searchParams", searchParams.get("s"));
+  
 
   // Example: Log all search parameters
   
-  // searchParams.forEach((value, key) => {
-  //   console.log(`${key}: ${value}`);
-  // });
+  searchParams.forEach((value, key) => {
+    console.log(`${key}: ${value}`);
+  });
 
   // Example: Get a specific search parameter
   const sort = searchParams.get("sort");

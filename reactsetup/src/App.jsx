@@ -1,35 +1,55 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { Button } from "./components/Button";
+import { ButtonStateFull } from "./components/ButtonStateFull";
+import { ControlledComp } from "./components/ControlledComp";
+import { UnControlled } from "./components/UnControlled";
+import { ClassBasedComponent } from "./components/classBasedComponent";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0);
+
+  const [username, setUsername] = useState("");
+
+  console.log(username);
+
+  const [formValue, setFormValue] = useState({
+    email: "aman@gmail.com",
+    password: "12356",
+  });
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className="p-6 m-auto">
+        <h1>Stateless</h1>
+        <Button
+          text="Click Me"
+          click={() => setCount(count + 1)}
+          cssClass="bg-blue-500 text-white p-2 rounded cursor-pointer"
+        />
+        {count}
+        <br />
+        <br />
+        <h1>Statefull</h1>
+        <ButtonStateFull />
+        <br />
+        <br />
+        <h1>Controlled Component</h1>
+        {Object.keys(formValue).map((key) => (
+          <ControlledComp
+            key={key}
+            value={formValue[key]}
+            onChange={(e) =>
+              setFormValue({ ...formValue, [key]: e.target.value })
+            }
+          />
+        ))}
+        <h1>Uncontrolled Component</h1>
+        <UnControlled />
+        <h1>Class Component</h1>
+        <ClassBasedComponent />
       </div>
-      <h1>Vite + React +Aman Shrivas</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

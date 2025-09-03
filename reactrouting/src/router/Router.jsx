@@ -6,8 +6,9 @@ import Contactus from "../pages/Contactus";
 import Layout from "../pages/Layout";
 import Post from "../pages/Post";
 import PostDetail from "../pages/PostDetail";
+import { getProducts } from "../api/product";
 
- const router = createBrowserRouter([
+const router = createBrowserRouter([
   {
     path: "/",
     Component: Layout,
@@ -20,6 +21,16 @@ import PostDetail from "../pages/PostDetail";
       {
         path: "/services",
         Component: Services,
+        loader:async () => {
+         try {
+           const data = await fetch("https://fakestoreapi.com/products");
+          const products = await data.json();
+          return products;
+         } catch (error) {
+          return { error: "Failed to load products" };
+         }
+         
+        },
       },
       {
         path: "/aboutus",
